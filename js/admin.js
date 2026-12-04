@@ -1,4 +1,4 @@
-import { showError } from './feedback.js';
+import { showError } from './feedback.js?v=2';
 const $=id=>document.getElementById(id);
 let user, wards=[], events=[];
 let eventFilter='stake';

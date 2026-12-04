@@ -1,1 +1,23 @@
-.error-dialog{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(420px,calc(100% - 40px));max-height:calc(100dvh - 40px);overflow:auto;border:1px solid #d7e5ee;border-radius:22px;padding:25px;background:#fff;color:#18314c;box-shadow:0 20px 70px #12334c40;font-family:"Avenir Next",system-ui,sans-serif;text-align:left}.error-dialog::backdrop{background:#132d436b;backdrop-filter:blur(4px)}.error-dialog h2{font-size:21px;line-height:1.25;margin:0 0 14px}.error-dialog p{font-size:16px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 22px}.error-dialog button{display:block;margin-left:auto;border:0;border-radius:10px;padding:12px 24px;background:#0491c4;color:white;font:500 16px "Avenir Next",system-ui,sans-serif;cursor:pointer}.error-dialog button:focus-visible{outline:3px solid #18314c;outline-offset:3px}
+.error-dialog {
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(420px, calc(100% - 40px));
+  max-height: calc(100dvh - 40px);
+  overflow: auto;
+  border: 1px solid #dedede;
+  border-radius: 16px;
+  padding: 24px;
+  background: #fff;
+  color: #171717;
+  box-shadow: 0 20px 70px rgba(0, 0, 0, .18);
+  font-family: "SamsungOne", "Roboto", Arial, sans-serif;
+  text-align: left;
+}
+.error-dialog::backdrop { background: rgba(0, 0, 0, .4); backdrop-filter: blur(4px); }
+.error-dialog h2 { margin: 0 0 14px; font-size: 21px; line-height: 1.25; letter-spacing: -.4px; }
+.error-dialog p { margin: 0 0 22px; color: #666; font-size: 16px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.error-dialog button { display: block; margin-left: auto; border: 1px solid #202020; border-radius: 12px; padding: 12px 24px; background: #202020; color: #fff; font: 600 14px "SamsungOne", "Roboto", Arial, sans-serif; cursor: pointer; }
+.error-dialog button:hover { background: #343434; }
+.error-dialog button:focus-visible { outline: 2px solid #0491c4; outline-offset: 2px; }

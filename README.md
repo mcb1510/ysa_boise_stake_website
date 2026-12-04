@@ -8,7 +8,7 @@ Static website ready for Cloudflare Pages. No build or dependencies are required
 - `dist/calendar.html`: calendar markup.
 - `dist/css/calendar.css`: approved calendar design.
 - `dist/js/calendar.js`: calendar interaction and JSON loading.
-- `dist/data/wards.json`: ward IDs, names, and colors.
+- `dist/data/wards.json`: ward IDs and names.
 - `dist/data/events.json`: editable calendar records.
 
 ## Local preview
@@ -21,7 +21,7 @@ The existing entries are demonstration data, marked `isSample: true`. Their end 
 
 Each event has a unique `id`, a `calendarId` matching wards.json, `title`, `date` (YYYY-MM-DD), `startTime` and `endTime` (24-hour HH:mm), `place`, and `description`. Times are Boise local time (America/Boise). Same-day events are supported; endTime must be later than startTime. An empty events array is valid. Keep the surrounding timezone/events object.
 
-The calendar now uses full dates, so records do not repeat in other months. Today uses Boise time. Colors come from wards.json for event markers and details; filter styles remain in CSS to preserve the approved design.
+The calendar now uses full dates, so records do not repeat in other months. Today uses Boise time. Change the ward colors at the top of css/calendar.css to update filter dots, event markers, and event details.
 
 ## Cloudflare Pages
 

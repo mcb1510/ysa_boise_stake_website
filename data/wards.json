@@ -1,37 +1,30 @@
 [
   {
     "id": "table-rock",
-    "name": "Table Rock",
-    "color": "#f06a1a"
+    "name": "Table Rock"
   },
   {
     "id": "stake",
-    "name": "Stake",
-    "color": "#f4bc54"
+    "name": "Stake"
   },
   {
     "id": "owyhee",
-    "name": "Owyhee",
-    "color": "#a887b8"
+    "name": "Owyhee"
   },
   {
     "id": "river-valley",
-    "name": "River Valley",
-    "color": "#8a5a3b"
+    "name": "River Valley"
   },
   {
     "id": "north-linder",
-    "name": "North Linder",
-    "color": "#658ad1"
+    "name": "North Linder"
   },
   {
     "id": "overland",
-    "name": "Overland",
-    "color": "#e27b68"
+    "name": "Overland"
   },
   {
     "id": "eagle-island",
-    "name": "Eagle Island",
-    "color": "#0491c4"
+    "name": "Eagle Island"
   }
 ]

@@ -1,4 +1,4 @@
-import { showError } from './feedback.js';
+import { showError } from './feedback.js?v=2';
 const form=document.getElementById('setup'), message=document.getElementById('message');
 form.addEventListener('submit',async event=>{
  event.preventDefault();

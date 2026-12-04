@@ -1,4 +1,4 @@
-import { showError } from './feedback.js';
+import { showError } from './feedback.js?v=2';
 // Display dates are local calendar dates; never parse YYYY-MM-DD as UTC.
 const $ = id => document.getElementById(id);
 const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Boise', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
@@ -14,7 +14,7 @@ const wardFor = event => wards.find(w => w.id === event.calendarId);
 const onDate = date => events.filter(e => e.date === date && (filter === 'all' || wardFor(e).name === filter)).sort((a,b) => a.startTime.localeCompare(b.startTime));
 
 function render() {
-  $('monthTitle').textContent = new Intl.DateTimeFormat('en-US', {month:'long', year:'numeric'}).format(new Date(year, month, 1));
+  $('monthTitle').textContent = `${new Intl.DateTimeFormat('en-US', {month:'short'}).format(new Date(year, month, 1))}\u00a0\u00a0${year}`;
   $('dateTitle').textContent = dateLabel(key(selected));
   const grid = $('calendarDays');
   grid.replaceChildren();
@@ -33,11 +33,11 @@ function render() {
   const list = onDate(key(selected));
   $('count').textContent = `${list.length} ${list.length === 1 ? 'event' : 'events'}`;
   $('events').replaceChildren();
-  if (!list.length) $('events').innerHTML = '<article class="event" style="--c:#cbd4cc"><div class="event-main"><h3>Nothing scheduled yet</h3><div class="meta">Choose another day or calendar.</div></div></article>';
+  if (!list.length) $('events').innerHTML = '<article class="event event-empty"><div class="event-main"><h3>Nothing scheduled yet</h3><div class="meta">Choose another day or calendar.</div></div></article>';
   for (const event of list) {
     const ward = wardFor(event), card = document.createElement('article');
     card.className = 'event'; card.tabIndex = 0; card.setAttribute('role', 'button'); card.style.setProperty('--c', ward.color);
-    card.innerHTML = `<div class="time">${timeLabel(event.startTime)}</div><div class="event-main"><h3>${escapeHTML(event.title)}</h3><div class="meta"><span class="pill">${escapeHTML(ward.name)}</span><span>${escapeHTML(event.place)}</span></div></div><span class="chevron">›</span>`;
+    card.innerHTML = `<div class="time">${timeLabel(event.startTime)}</div><div class="event-main"><h3>${escapeHTML(event.title)}</h3><div class="event-range">${timeLabel(event.startTime)} – ${timeLabel(event.endTime)}</div><div class="meta"><span class="pill">${escapeHTML(ward.name)}</span><span>${escapeHTML(event.place)}</span></div></div><span class="chevron">›</span>`;
     card.onclick = () => openModal(event);
     card.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(event); } };
     $('events').append(card);
@@ -70,12 +70,18 @@ document.querySelectorAll('.filter').forEach(button => button.onclick = () => {
 });
 
 try {
-  let eventResponse = await fetch('/api/events');
+  // Local previews and the explicit demo URL use sample data without touching the database.
+  const demo = new URLSearchParams(location.search).get('demo') === '1' || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+  let eventResponse = await fetch(demo ? 'data/events.json' : '/api/events', { cache: 'no-store' });
   if (eventResponse.status === 404 || (eventResponse.ok && !eventResponse.headers.get('content-type')?.includes('application/json'))) eventResponse = await fetch('data/events.json');
-  const responses = [await fetch('data/wards.json'), eventResponse];
+  const responses = [await fetch('data/wards.json', { cache: 'no-store' }), eventResponse];
   if(responses.some(r => !r.ok)) throw new Error('Calendar data could not be loaded');
   const [wardData, eventData] = await Promise.all(responses.map(r => r.json()));
-  wards = wardData;
+  wards = wardData.map(ward => ({ ...ward, color: `var(--ward-${ward.id})` }));
+  document.querySelectorAll('.filter').forEach(button => {
+    const ward = wards.find(w => w.name === button.dataset.filter);
+    if (ward) button.style.setProperty('--bubble-border', ward.color);
+  });
   const ids = new Set();
   for(const event of eventData.events) {
     if(!event.id || ids.has(event.id) || !wards.some(w => w.id === event.calendarId) || !/^\d{4}-\d{2}-\d{2}$/.test(event.date) || !/^([01]\d|2[0-3]):[0-5]\d$/.test(event.startTime) || !/^([01]\d|2[0-3]):[0-5]\d$/.test(event.endTime) || event.endTime <= event.startTime || typeof event.title !== 'string' || typeof event.place !== 'string' || typeof event.description !== 'string') throw new Error('Invalid event data');

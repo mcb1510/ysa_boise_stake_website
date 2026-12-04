@@ -3,7 +3,7 @@ export function showError(text) {
   if (!dialog) {
     const style = document.createElement('link');
     style.rel = 'stylesheet';
-    style.href = new URL('../css/feedback.css', import.meta.url).href;
+    style.href = new URL('../css/feedback.css?v=2', import.meta.url).href;
     document.head.append(style);
     dialog = document.createElement('dialog');
     dialog.className = 'error-dialog';

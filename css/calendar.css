@@ -1,4 +1,13 @@
 :root {
+  /* Ward colors: change these to update the filters and events. */
+  --ward-table-rock: #ff2222;
+  --ward-stake: #f4bc54;
+  --ward-owyhee: #bd52f3;
+  --ward-river-valley: #5b9922;
+  --ward-north-linder: #764128;
+  --ward-overland: #034cc1;
+  --ward-eagle-island: #44c9f9;
+
   --ink: #18314c;
   --muted: #70849a;
   --line: #dce8f2;
@@ -30,7 +39,7 @@
 body {
   margin: 0;
   color: var(--ink);
-  font-family: "Open Sans", Arial, sans-serif;
+  font-family: "SamsungOne", "Roboto", Arial, sans-serif;
   background: linear-gradient(145deg, #eaf5fb, #fbfdff 46%, #e7f2f8);
   min-height: 100vh;
 }
@@ -62,30 +71,48 @@ header {
 .site-nav {
   display: flex;
   justify-content: center;
+  align-items: center;
+  gap: 6px;
   min-height: 54px;
-  background: var(--forest);
-  box-shadow: 0 2px 12px rgba(24, 49, 76, .18);
+  padding: 8px 16px;
+  background: #fafafa;
+  border-bottom: 1px solid #e4e4e4;
 }
 
 .site-nav a {
+  position: relative;
   display: grid;
   place-items: center;
-  min-width: 92px;
-  padding: 11px 16px;
-  color: #fff;
-  font-size: 14px;
-  font-weight: 500;
+  min-height: 38px;
+  padding: 8px 16px;
+  border-radius: 12px;
+  color: #343434;
+  font-size: 13px;
+  font-weight: 600;
   text-align: center;
   text-decoration: none;
 }
 
 .site-nav a[aria-current="page"] {
-  background: rgba(0, 0, 0, .14);
+  color: #202020;
 }
 
+.site-nav a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  right: 16px;
+  bottom: 2px;
+  left: 16px;
+  height: 3px;
+  border-radius: 3px;
+  background: #202020;
+}
+
+.site-nav a:hover:not([aria-current="page"]) { background: #eeeeed; }
+
 .site-nav a:focus-visible {
-  outline: 3px solid #fff;
-  outline-offset: -3px;
+  outline: 2px solid #0491c4;
+  outline-offset: 2px;
 }
 
 .brand {
@@ -373,48 +400,6 @@ header {
   --bubble-text: #fff;
 }
 
-.filter[data-filter="Stake"] {
-  --bubble: #f1b85d;
-  --bubble-border: #f1b85d;
-  --bubble-text: #fff;
-}
-
-.filter[data-filter="River Valley"] {
-  --bubble: #8a5a3b;
-  --bubble-border: #8a5a3b;
-  --bubble-text: #fff;
-}
-
-.filter[data-filter="Overland"] {
-  --bubble: #e27b68;
-  --bubble-border: #e27b68;
-  --bubble-text: #fff;
-}
-
-.filter[data-filter="Owyhee"] {
-  --bubble: #a994c7;
-  --bubble-border: #a994c7;
-  --bubble-text: #fff;
-}
-
-.filter[data-filter="Table Rock"] {
-  --bubble: #f06a1a;
-  --bubble-border: #f06a1a;
-  --bubble-text: #fff;
-}
-
-.filter[data-filter="Eagle Island"] {
-  --bubble: #0491c4;
-  --bubble-border: #0491c4;
-  --bubble-text: #fff;
-}
-
-.filter[data-filter="North Linder"] {
-  --bubble: #658ad1;
-  --bubble-border: #658ad1;
-  --bubble-text: #fff;
-}
-
 .event {
   cursor: pointer;
 }
@@ -548,4 +533,225 @@ header {
     border-radius: 30px;
     min-height: 880px;
   }
+}
+
+/* The month and agenda follow the clean, open layout of the calendar reference. */
+:root {
+  --ink: #171717;
+  --muted: #858585;
+  --line: #e4e4e4;
+}
+
+body { background: #f8f8f8; }
+.app {
+  max-width: 740px;
+  background: #fafafa;
+  box-shadow: none;
+  padding: 18px 24px 40px;
+}
+header { padding-bottom: 10px; }
+.signin { color: #333; }
+.controls {
+  position: relative;
+  justify-content: center;
+  margin: 8px 0 28px;
+}
+.controls h2 {
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -.5px;
+  text-transform: uppercase;
+}
+.control-buttons {
+  position: absolute;
+  inset: 0;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.round {
+  pointer-events: auto;
+  background: transparent;
+  color: #333;
+  font-size: 30px;
+}
+.calendar {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.weekdays { margin-bottom: 12px; }
+.weekdays span {
+  color: #666;
+  font-size: 14px;
+  font-weight: 600;
+}
+.day {
+  height: clamp(66px, 12vw, 100px);
+  padding-top: 6px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: 600;
+}
+.day.selected {
+  color: var(--ink);
+  background: transparent;
+  border-color: #cfcfcf;
+  outline: none;
+}
+.day.today .number {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: #111;
+}
+.number { height: 28px; display: grid; place-items: center; }
+.dots { max-width: 40px; gap: 3px; margin-top: 5px; }
+.dot { width: 6px; height: 6px; }
+.filters {
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+  margin-top: 14px;
+}
+.agenda-head {
+  margin: 14px 0 20px;
+  align-items: center;
+}
+.agenda-head h2 { color: #858585; font-size: 15px; font-weight: 500; letter-spacing: 0; }
+.agenda-head span { font-weight: 500; }
+.events { gap: 12px; }
+.event {
+  min-height: 70px;
+  padding: 8px 4px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+.event:before {
+  left: 73px;
+  top: 10px;
+  bottom: 10px;
+  width: 4px;
+  border-radius: 4px;
+}
+.time { width: 88px; flex-basis: 88px; color: #171717; font-size: 14px; font-weight: 600; }
+.event-main h3 { font-size: 18px; font-weight: 500; white-space: normal; }
+.event-range { color: #858585; font-size: 14px; margin-bottom: 5px; }
+.meta { font-size: 11px; flex-wrap: wrap; }
+.pill { padding: 2px 6px; }
+.day:focus-visible, .round:focus-visible, .filter:focus-visible, .signin:focus-visible {
+  outline: 2px solid #0491c4;
+  outline-offset: 2px;
+}
+@media (min-width: 601px) {
+  .app { border-radius: 0; min-height: calc(100vh - 54px); padding-left: 40px; padding-right: 40px; }
+}
+@media (max-width: 400px) {
+  .app { padding-left: 16px; padding-right: 16px; }
+  .controls h2 { font-size: 21px; }
+  .day { font-size: 16px; }
+}
+
+/* Match the reference’s simple, compact calendar typography. */
+.controls h2 { font-weight: 700; letter-spacing: -.4px; }
+.weekdays span { font-weight: 500; }
+.day { font-weight: 500; }
+.event-main h3 { font-weight: 400; letter-spacing: 0; }
+
+/* Calendar filters */
+.filters {
+  gap: 8px;
+  padding: 16px 3px 15px;
+  scroll-padding-inline: 3px;
+}
+.filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 7px 13px;
+  border: 1px solid #e2e2e2;
+  background: #fff;
+  color: #444;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background .16s, border-color .16s, box-shadow .16s;
+}
+.filter::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
+  background: var(--bubble-border, #777);
+}
+.filter.active {
+  background: color-mix(in srgb, var(--bubble-border, #777) 10%, white);
+  border-color: var(--bubble-border, #777);
+  box-shadow: inset 0 0 0 1px var(--bubble-border, #777);
+  transform: none;
+}
+.filter:hover { border-color: var(--bubble-border, #999); }
+
+.filters {
+  gap: 8px;
+  padding: 18px 2px 20px;
+  margin-top: 10px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.filters::-webkit-scrollbar { display: none; }
+.filter {
+  min-height: 38px;
+  padding: 8px 14px;
+  border-color: transparent;
+  background: #eeeeed;
+  color: #505050;
+  font-size: 13px;
+  font-weight: 500;
+}
+.filter::before {
+  width: 9px;
+  height: 9px;
+  flex-basis: 9px;
+}
+.filter[data-filter="all"]::before,
+.filter[data-filter="today"]::before { display: none; }
+.filter.active {
+  background: #242424;
+  border-color: #242424;
+  color: #fff;
+  box-shadow: none;
+}
+.filter.active::before { box-shadow: 0 0 0 2px rgba(255, 255, 255, .18); }
+.filter:hover:not(.active) { background: #e4e4e3; border-color: transparent; }
+
+.filters {
+  gap: 8px;
+  padding: 18px 2px 20px;
+}
+.filter {
+  min-height: 42px;
+  padding: 9px 16px;
+  border: 1px solid #dedede;
+  border-radius: 12px;
+  background: #fff;
+  color: #343434;
+  font-size: 13px;
+  font-weight: 600;
+}
+.filter::before {
+  width: 10px;
+  height: 10px;
+  flex-basis: 10px;
+}
+.filter.active {
+  border-color: #202020;
+  background: #202020;
+  color: #fff;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, .15);
 }
