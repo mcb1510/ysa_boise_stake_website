@@ -44,6 +44,7 @@ function render() {
   }
 }
 
+let imageRequest = 0;
 function openModal(event) {
   lastFocus = document.activeElement;
   const ward = wardFor(event);
@@ -51,16 +52,27 @@ function openModal(event) {
   $('modalWard').style.setProperty('--event-color', ward.color);
   $('modalWard').querySelector('span').textContent = ward.name;
   const image = $('eventImage');
+  const request = ++imageRequest;
   image.hidden = true;
+  $('eventDetails').hidden = true;
+  $('eventLoading').hidden = false;
   image.alt = `Image for ${event.title}`;
-  image.onload = () => { image.hidden = false; };
-  image.onerror = () => { image.hidden = true; };
-  image.src = `/api/events/${encodeURIComponent(event.id)}/image?t=${Date.now()}`;
+  const preview = new Image();
+  const finish = hasImage => {
+    if (request !== imageRequest) return;
+    if (hasImage) { image.src = preview.src; image.hidden = false; }
+    $('eventDetails').hidden = false;
+    $('eventLoading').hidden = true;
+  };
+  preview.onload = () => finish(true);
+  preview.onerror = () => finish(false);
+  preview.src = `/api/events/${encodeURIComponent(event.id)}/image?t=${Date.now()}`;
   $('eventModal').querySelector('.modal').scrollTop = 0;
   $('eventModal').classList.add('open'); $('eventModal').setAttribute('aria-hidden','false');
   document.body.style.overflow = 'hidden'; $('closeModal').focus();
 }
 function closeModal() {
+  imageRequest++;
   $('eventModal').classList.remove('open'); $('eventModal').setAttribute('aria-hidden','true');
   document.body.style.overflow = ''; lastFocus?.focus();
 }
@@ -84,12 +96,19 @@ let swipeStart = null, suppressClick = false;
 monthCalendar.addEventListener('pointerdown', event => {
   if (!event.isPrimary || event.button !== 0) return;
   suppressClick = false;
-  swipeStart = { x: event.clientX, y: event.clientY, id: event.pointerId };
+  const day = event.target.closest('.day:not(.empty)');
+  swipeStart = { x: event.clientX, y: event.clientY, id: event.pointerId, day: day ? Number(day.querySelector('.number').textContent) : null };
 });
 window.addEventListener('pointerup', event => {
   if (!swipeStart || event.pointerId !== swipeStart.id) return;
-  const dx = event.clientX - swipeStart.x, dy = event.clientY - swipeStart.y;
+  const dx = event.clientX - swipeStart.x, dy = event.clientY - swipeStart.y, day = swipeStart.day;
   swipeStart = null;
+  if (day !== null && Math.abs(dx) < 10 && Math.abs(dy) < 10) {
+    suppressClick = true;
+    selected = day; render();
+    setTimeout(() => { suppressClick = false; }, 400);
+    return;
+  }
   if (Math.abs(dx) < 50 || Math.abs(dx) <= Math.abs(dy)) return;
   suppressClick = true;
   changeMonth(dx < 0 ? 1 : -1);

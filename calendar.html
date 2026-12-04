@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/calendar.css?v=15">
+  <link rel="stylesheet" href="css/calendar.css?v=16">
 </head>
 <body>
   <nav class="site-nav" aria-label="Primary navigation">
@@ -81,7 +81,8 @@
         </div>
         <button class="close" id="closeModal" aria-label="Close event details">×</button>
       </div>
-      <dl class="details">
+      <div id="eventLoading" class="event-loading" role="status">Loading event…</div>
+      <dl class="details" id="eventDetails" hidden>
         <div class="detail">
           <dt>Event</dt>
           <dd id="detailEvent"></dd>
@@ -108,6 +109,6 @@
   </div>
 
   <script type="module" src="js/session-nav.js"></script>
-  <script type="module" src="js/calendar.js?v=13"></script>
+  <script type="module" src="js/calendar.js?v=14"></script>
 </body>
 </html>
