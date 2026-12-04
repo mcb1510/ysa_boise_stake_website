@@ -82,6 +82,7 @@ const monthCalendar = $('monthCalendar');
 let swipeStart = null, suppressClick = false;
 monthCalendar.addEventListener('pointerdown', event => {
   if (!event.isPrimary || event.button !== 0) return;
+  suppressClick = false;
   swipeStart = { x: event.clientX, y: event.clientY, id: event.pointerId };
 });
 window.addEventListener('pointerup', event => {
