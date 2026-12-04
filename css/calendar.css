@@ -431,6 +431,11 @@ header {
 
 .modal {
   width: min(100%, 520px);
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   background: #fff;
   border-radius: 24px;
   padding: 12px 20px 28px;

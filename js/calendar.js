@@ -56,6 +56,7 @@ function openModal(event) {
   image.onload = () => { image.hidden = false; };
   image.onerror = () => { image.hidden = true; };
   image.src = `/api/events/${encodeURIComponent(event.id)}/image?t=${Date.now()}`;
+  $('eventModal').querySelector('.modal').scrollTop = 0;
   $('eventModal').classList.add('open'); $('eventModal').setAttribute('aria-hidden','false');
   document.body.style.overflow = 'hidden'; $('closeModal').focus();
 }
