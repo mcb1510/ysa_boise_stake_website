@@ -60,9 +60,43 @@ function closeModal() {
 $('closeModal').onclick = closeModal;
 $('eventModal').onclick = e => { if(e.target === $('eventModal')) closeModal(); };
 document.addEventListener('keydown', e => { if (!$('eventModal').classList.contains('open')) return; if(e.key === 'Escape') closeModal(); if(e.key === 'Tab') { e.preventDefault(); $('closeModal').focus(); } });
-function changeMonth(delta) { const date = new Date(year, month + delta, 1); year = date.getFullYear(); month = date.getMonth(); selected = 1; render(); }
-$('prev').onclick = () => changeMonth(-1);
-$('next').onclick = () => changeMonth(1);
+function changeMonth(delta) {
+  const date = new Date(year, month + delta, 1);
+  year = date.getFullYear(); month = date.getMonth(); selected = 1; render();
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (const element of [$('monthTitle'), $('calendarDays')]) {
+    element.getAnimations().forEach(animation => animation.cancel());
+    element.animate(
+      [{ opacity: 0, transform: `translateX(${delta * 24}px)` }, { opacity: 1, transform: 'translateX(0)' }],
+      { duration: 220, easing: 'ease-out' }
+    );
+  }
+}
+const monthCalendar = $('monthCalendar');
+let swipeStart = null, suppressClick = false;
+monthCalendar.addEventListener('pointerdown', event => {
+  if (!event.isPrimary || event.button !== 0) return;
+  swipeStart = { x: event.clientX, y: event.clientY, id: event.pointerId };
+});
+window.addEventListener('pointerup', event => {
+  if (!swipeStart || event.pointerId !== swipeStart.id) return;
+  const dx = event.clientX - swipeStart.x, dy = event.clientY - swipeStart.y;
+  swipeStart = null;
+  if (Math.abs(dx) < 50 || Math.abs(dx) <= Math.abs(dy)) return;
+  suppressClick = true;
+  changeMonth(dx < 0 ? 1 : -1);
+  setTimeout(() => { suppressClick = false; }, 400);
+});
+window.addEventListener('pointercancel', () => { swipeStart = null; });
+monthCalendar.addEventListener('click', event => {
+  if (suppressClick) { event.preventDefault(); event.stopImmediatePropagation(); suppressClick = false; }
+}, true);
+monthCalendar.addEventListener('keydown', event => {
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  event.preventDefault();
+  changeMonth(event.key === 'ArrowLeft' ? -1 : 1);
+  monthCalendar.focus();
+});
 document.querySelectorAll('.filter').forEach(button => button.onclick = () => {
   if(button.id === 'todayBtn') { year = +part('year'); month = +part('month') - 1; selected = +part('day'); filter = 'all'; }
   else filter = button.dataset.filter;

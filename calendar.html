@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/calendar.css?v=7">
+  <link rel="stylesheet" href="css/calendar.css?v=9">
 </head>
 <body>
   <nav class="site-nav" aria-label="Primary navigation">
@@ -28,13 +28,9 @@
       >Sign In</button>
     </header>
 
-    <section aria-label="Calendar">
+    <section id="monthCalendar" aria-label="Calendar. Swipe left or right, or use the left and right arrow keys to change months." tabindex="0">
       <div class="controls">
-        <h2 id="monthTitle"></h2>
-        <div class="control-buttons">
-          <button class="round" id="prev" aria-label="Previous month">‹</button>
-          <button class="round" id="next" aria-label="Next month">›</button>
-        </div>
+        <h2 id="monthTitle" aria-live="polite"></h2>
       </div>
       <div class="calendar">
         <div class="weekdays">
@@ -110,6 +106,6 @@
   </div>
 
   <script type="module" src="js/session-nav.js"></script>
-  <script type="module" src="js/calendar.js?v=6"></script>
+  <script type="module" src="js/calendar.js?v=8"></script>
 </body>
 </html>

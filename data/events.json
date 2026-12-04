@@ -9,7 +9,7 @@
       "startTime": "18:30",
       "endTime": "20:30",
       "place": "Table Rock chapel",
-      "description": "Sample event — replace with confirmed event details.",
+      "description": "Sample event \u2014 replace with confirmed event details.",
       "isSample": true
     },
     {
@@ -20,7 +20,7 @@
       "startTime": "19:00",
       "endTime": "21:00",
       "place": "Stake center",
-      "description": "Sample event — replace with confirmed event details.",
+      "description": "Sample event \u2014 replace with confirmed event details.",
       "isSample": true
     },
     {
@@ -31,7 +31,7 @@
       "startTime": "09:00",
       "endTime": "11:00",
       "place": "Owyhee park",
-      "description": "Sample event — replace with confirmed event details.",
+      "description": "Sample event \u2014 replace with confirmed event details.",
       "isSample": true
     },
     {
@@ -42,7 +42,7 @@
       "startTime": "16:00",
       "endTime": "18:00",
       "place": "River Valley chapel",
-      "description": "Sample event — replace with confirmed event details.",
+      "description": "Sample event \u2014 replace with confirmed event details.",
       "isSample": true
     },
     {
@@ -53,7 +53,7 @@
       "startTime": "18:00",
       "endTime": "20:00",
       "place": "North Linder chapel",
-      "description": "Sample event — replace with confirmed event details.",
+      "description": "Sample event \u2014 replace with confirmed event details.",
       "isSample": true
     },
     {
@@ -64,7 +64,7 @@
       "startTime": "09:00",
       "endTime": "11:00",
       "place": "Food bank",
-      "description": "Sample event — replace with confirmed event details.",
+      "description": "Sample event \u2014 replace with confirmed event details.",
       "isSample": true
     },
     {
@@ -75,7 +75,7 @@
       "startTime": "14:00",
       "endTime": "16:00",
       "place": "Table Rock chapel",
-      "description": "Sample event — replace with confirmed event details.",
+      "description": "Sample event \u2014 replace with confirmed event details.",
       "isSample": true
     },
     {
@@ -86,7 +86,7 @@
       "startTime": "18:30",
       "endTime": "20:30",
       "place": "River Valley pavilion",
-      "description": "Sample event — replace with confirmed event details.",
+      "description": "Sample event \u2014 replace with confirmed event details.",
       "isSample": true
     },
     {
@@ -97,7 +97,7 @@
       "startTime": "19:00",
       "endTime": "21:00",
       "place": "Overland chapel",
-      "description": "Sample event — replace with confirmed event details.",
+      "description": "Sample event \u2014 replace with confirmed event details.",
       "isSample": true
     },
     {
@@ -108,7 +108,7 @@
       "startTime": "19:15",
       "endTime": "21:15",
       "place": "Owyhee chapel",
-      "description": "Sample event — replace with confirmed event details.",
+      "description": "Sample event \u2014 replace with confirmed event details.",
       "isSample": true
     },
     {
@@ -119,7 +119,7 @@
       "startTime": "19:30",
       "endTime": "21:30",
       "place": "Eagle Island chapel",
-      "description": "Sample event — replace with confirmed event details.",
+      "description": "Sample event \u2014 replace with confirmed event details.",
       "isSample": true
     },
     {
@@ -130,7 +130,7 @@
       "startTime": "20:00",
       "endTime": "22:00",
       "place": "North Linder chapel",
-      "description": "Sample event — replace with confirmed event details.",
+      "description": "Sample event \u2014 replace with confirmed event details.",
       "isSample": true
     },
     {
@@ -141,7 +141,7 @@
       "startTime": "19:00",
       "endTime": "21:00",
       "place": "Eagle Island chapel",
-      "description": "Sample event — replace with confirmed event details.",
+      "description": "Sample event \u2014 replace with confirmed event details.",
       "isSample": true
     },
     {
@@ -152,7 +152,7 @@
       "startTime": "18:30",
       "endTime": "20:30",
       "place": "Stake center",
-      "description": "Sample event — replace with confirmed event details.",
+      "description": "Sample event \u2014 replace with confirmed event details.",
       "isSample": true
     },
     {
@@ -163,7 +163,7 @@
       "startTime": "10:00",
       "endTime": "12:00",
       "place": "River Valley neighborhood",
-      "description": "Sample event — replace with confirmed event details.",
+      "description": "Sample event \u2014 replace with confirmed event details.",
       "isSample": true
     },
     {
@@ -174,7 +174,7 @@
       "startTime": "19:00",
       "endTime": "21:00",
       "place": "Overland chapel",
-      "description": "Sample event — replace with confirmed event details.",
+      "description": "Sample event \u2014 replace with confirmed event details.",
       "isSample": true
     },
     {
@@ -185,7 +185,62 @@
       "startTime": "17:30",
       "endTime": "19:30",
       "place": "North Linder chapel",
-      "description": "Sample event — replace with confirmed event details.",
+      "description": "Sample event \u2014 replace with confirmed event details.",
+      "isSample": true
+    },
+    {
+      "id": "sample-dec-1",
+      "calendarId": "stake",
+      "title": "Sample: Stake social",
+      "date": "2026-12-01",
+      "startTime": "18:30",
+      "endTime": "20:00",
+      "place": "Stake center",
+      "description": "Sample event for testing; not a real activity.",
+      "isSample": true
+    },
+    {
+      "id": "sample-dec-2",
+      "calendarId": "table-rock",
+      "title": "Sample: Game night",
+      "date": "2026-12-01",
+      "startTime": "19:00",
+      "endTime": "21:00",
+      "place": "Table Rock chapel",
+      "description": "Sample event for testing; not a real activity.",
+      "isSample": true
+    },
+    {
+      "id": "sample-dec-3",
+      "calendarId": "eagle-island",
+      "title": "Sample: Service project",
+      "date": "2026-12-05",
+      "startTime": "09:00",
+      "endTime": "11:00",
+      "place": "Community center",
+      "description": "Sample event for testing; not a real activity.",
+      "isSample": true
+    },
+    {
+      "id": "sample-dec-4",
+      "calendarId": "owyhee",
+      "title": "Sample: Holiday dinner",
+      "date": "2026-12-12",
+      "startTime": "18:00",
+      "endTime": "20:00",
+      "place": "Owyhee chapel",
+      "description": "Sample event for testing; not a real activity.",
+      "isSample": true
+    },
+    {
+      "id": "sample-dec-5",
+      "calendarId": "river-valley",
+      "title": "Sample: Choir practice",
+      "date": "2026-12-17",
+      "startTime": "19:00",
+      "endTime": "20:30",
+      "place": "River Valley chapel",
+      "description": "Sample event for testing; not a real activity.",
       "isSample": true
     }
   ]

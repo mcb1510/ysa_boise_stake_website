@@ -547,15 +547,17 @@ body { background: #f8f8f8; }
   max-width: 740px;
   background: #fafafa;
   box-shadow: none;
-  padding: 18px 24px 40px;
+  padding: 4px 24px 40px;
 }
-header { padding-bottom: 10px; }
+header { padding: 0 2px 2px; }
 .signin { color: #333; }
 .controls {
   position: relative;
   justify-content: center;
-  margin: 8px 0 28px;
+  margin: 0 0 14px;
 }
+#monthCalendar { touch-action: pan-y; }
+#monthCalendar:focus-visible { outline: 2px solid #0491c4; outline-offset: 3px; }
 .controls h2 {
   font-size: 25px;
   font-weight: 700;
@@ -584,15 +586,15 @@ header { padding-bottom: 10px; }
 .weekdays { margin-bottom: 12px; }
 .weekdays span {
   color: #666;
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 600;
 }
 .day {
-  height: clamp(66px, 12vw, 100px);
+  height: clamp(54px, 9vw, 76px);
   padding-top: 6px;
   border: 1px solid transparent;
   border-radius: 10px;
-  font-size: 18px;
+  font-size: 15px;
   font-weight: 600;
 }
 .day.selected {
@@ -653,7 +655,7 @@ header { padding-bottom: 10px; }
 @media (max-width: 400px) {
   .app { padding-left: 16px; padding-right: 16px; }
   .controls h2 { font-size: 21px; }
-  .day { font-size: 16px; }
+  .day { font-size: 14px; }
 }
 
 /* Match the reference’s simple, compact calendar typography. */
