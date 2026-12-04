@@ -50,6 +50,12 @@ function openModal(event) {
   for (const [id, value] of Object.entries({modalTitle:event.title, detailEvent:event.title, detailDate:dateLabel(event.date), detailTime:`${timeLabel(event.startTime)} – ${timeLabel(event.endTime)}`, detailPlace:event.place, detailDescription:event.description.replace(/<br\s*\/?\s*>/gi, '\n')})) $(id).textContent = value;
   $('modalWard').style.setProperty('--event-color', ward.color);
   $('modalWard').querySelector('span').textContent = ward.name;
+  const image = $('eventImage');
+  image.hidden = true;
+  image.alt = `Image for ${event.title}`;
+  image.onload = () => { image.hidden = false; };
+  image.onerror = () => { image.hidden = true; };
+  image.src = `/api/events/${encodeURIComponent(event.id)}/image?t=${Date.now()}`;
   $('eventModal').classList.add('open'); $('eventModal').setAttribute('aria-hidden','false');
   document.body.style.overflow = 'hidden'; $('closeModal').focus();
 }

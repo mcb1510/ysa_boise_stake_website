@@ -30,6 +30,12 @@ export function validateEvent(event) {
  for(const field of ['startTime','endTime']) if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(event[field])) fail('Invalid time.');
  if(event.endTime<=event.startTime) fail('End time must be later than start time.');
 }
+async function checkWardSchedule(db,event) {
+ if(event.calendarId==='stake') return;
+ if(new Date(event.date+'T12:00:00Z').getUTCDay()===2 && event.endTime>'17:00') fail('Tuesdays after 5:00 p.m. are reserved for Stake events.',409);
+ const conflict=await db.prepare("SELECT id FROM events WHERE calendarId='stake' AND date=? AND startTime<? AND endTime>? LIMIT 1").bind(event.date,event.endTime,event.startTime).first();
+ if(conflict) fail('This event overlaps a Stake event. Please choose a different time.',409);
+}
 async function limit(db,key,max) {
  const now=Date.now();
  const row=await db.prepare('INSERT INTO login_limits(key,count,expires) VALUES(?,1,?) ON CONFLICT(key) DO UPDATE SET count=CASE WHEN expires<? THEN 1 ELSE count+1 END, expires=CASE WHEN expires<? THEN excluded.expires ELSE expires END RETURNING count').bind(key,now+900000,now,now).first();
@@ -39,6 +45,12 @@ async function api(request,env) {
  const path=new URL(request.url).pathname, method=request.method, db=env.DB;
  if(!db) return json({error:'Account service has not been configured.'},503);
  if(!['GET','HEAD'].includes(method) && request.headers.get('origin')!==new URL(request.url).origin) fail('Request origin rejected.',403);
+ const imageMatch=path.match(/^\/api\/events\/([a-zA-Z0-9-]+)\/image$/);
+ if(imageMatch && method==='GET') {
+  const object=await db.prepare('SELECT image FROM event_images WHERE event_id=?').bind(imageMatch[1]).first();
+  if(!object) return new Response(null,{status:404});
+  return new Response(new Uint8Array(object.image),{headers:{'Content-Type':'image/webp','Cache-Control':'public, max-age=300','X-Content-Type-Options':'nosniff'}});
+ }
  if(path==='/api/events' && method==='GET') return json({timezone:'America/Boise',events:(await db.prepare('SELECT id,calendarId,title,date,startTime,endTime,place,description FROM events ORDER BY date,startTime').all()).results});
  if(path==='/api/login' && method==='POST') {
   const data=await body(request); const username=String(data.username||'').toLowerCase();
@@ -74,6 +86,23 @@ async function api(request,env) {
   return json({ok:true},200,{'Set-Cookie':cookie('',0)});
  }
  if(user.must_change) fail('Change your temporary password first.',403);
+ if(imageMatch && ['PUT','DELETE'].includes(method)) {
+  const id=imageMatch[1];
+  const event=await db.prepare('SELECT calendarId FROM events WHERE id=?').bind(id).first();
+  if(!event) fail('Event not found.',404);
+  if(!canManage(user,event.calendarId)) fail('You can only manage your own ward.',403);
+  if(method==='DELETE') await db.prepare('DELETE FROM event_images WHERE event_id=?').bind(id).run();
+  else {
+   if(request.headers.get('content-type')!=='image/webp') fail('Only WebP images are supported.',415);
+   if(Number(request.headers.get('content-length'))>1000000) fail('Image is too large.',413);
+   const bytes=await request.arrayBuffer();
+   if(bytes.byteLength>1000000) fail('Image is too large.',413);
+   const header=new Uint8Array(bytes,0,Math.min(bytes.byteLength,12));
+   if(header.length<12 || String.fromCharCode(...header.slice(0,4))!=='RIFF' || String.fromCharCode(...header.slice(8,12))!=='WEBP') fail('Invalid image.',400);
+   await db.prepare('INSERT INTO event_images(event_id,image) VALUES(?,?) ON CONFLICT(event_id) DO UPDATE SET image=excluded.image').bind(id,Array.from(new Uint8Array(bytes))).run();
+  }
+  return json({ok:true});
+ }
  if(path==='/api/accounts' && user.role==='stake') {
   if(method==='GET') return json({accounts:(await db.prepare('SELECT username,calendar_id AS calendarId,role,password_hash IS NOT NULL AS active FROM users').all()).results});
   if(method==='POST') {
@@ -88,6 +117,7 @@ async function api(request,env) {
   const event=await body(request); validateEvent(event);
   if(!canManage(user,event.calendarId)) fail('You can only manage your own ward.',403);
   if(!await db.prepare('SELECT username FROM users WHERE calendar_id=?').bind(event.calendarId).first()) fail('Unknown calendar.');
+  await checkWardSchedule(db,event);
   const id=crypto.randomUUID();
   await db.prepare('INSERT INTO events(id,calendarId,title,date,startTime,endTime,place,description) VALUES(?,?,?,?,?,?,?,?)').bind(id,event.calendarId,event.title.trim(),event.date,event.startTime,event.endTime,event.place.trim(),event.description).run();
   return json({id},201);
@@ -97,11 +127,12 @@ async function api(request,env) {
   const existing=await db.prepare('SELECT calendarId FROM events WHERE id=?').bind(id).first();
   if(!existing) fail('Event not found.',404);
   if(!canManage(user,existing.calendarId)) fail('You can only manage your own ward.',403);
-  if(method==='DELETE') await db.prepare('DELETE FROM events WHERE id=?').bind(id).run();
+  if(method==='DELETE') await db.batch([db.prepare('DELETE FROM event_images WHERE event_id=?').bind(id),db.prepare('DELETE FROM events WHERE id=?').bind(id)]);
   else {
    const event=await body(request); validateEvent(event);
    if(!canManage(user,event.calendarId)) fail('You can only manage your own ward.',403);
    if(!await db.prepare('SELECT username FROM users WHERE calendar_id=?').bind(event.calendarId).first()) fail('Unknown calendar.');
+   await checkWardSchedule(db,event);
    await db.prepare('UPDATE events SET calendarId=?,title=?,date=?,startTime=?,endTime=?,place=?,description=?,updated_at=CURRENT_TIMESTAMP WHERE id=?').bind(event.calendarId,event.title.trim(),event.date,event.startTime,event.endTime,event.place.trim(),event.description,id).run();
   }
   return json({ok:true});

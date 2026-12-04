@@ -1,0 +1,4 @@
+CREATE TABLE IF NOT EXISTS event_images (
+  event_id TEXT PRIMARY KEY REFERENCES events(id) ON DELETE CASCADE,
+  image BLOB NOT NULL
+);

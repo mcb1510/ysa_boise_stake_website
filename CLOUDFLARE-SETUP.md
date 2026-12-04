@@ -16,6 +16,10 @@ Local checkout uses `dist/` for static assets. The GitHub repository places thos
 6. Delete `SETUP_TOKEN` from Cloudflare after initialization. The endpoint also refuses to overwrite an initialized Stake account.
 7. Open `/admin.html`, sign in as `stake`, then use **Ward accounts** to set six different temporary passwords. Share each privately. Ward editors must change their temporary password before managing events.
 
+## Event images
+
+Before deploying the image feature, run `migrations/0002_event_images.sql` in the existing D1 database console. It adds a separate image table without changing existing events. Images are public through the event image API, resized in the browser to at most 1200 pixels on either side, and stored as WebP (up to 1 MB) in D1. Deleting an event also removes its image. Images count toward the database's storage and usage limits.
+
 ## Permissions
 
 Usernames: `stake`, `table-rock`, `north-linder`, `overland`, `owyhee`, `eagle-island`, `river-valley`. They cannot self-register or choose a role. Stake manages all events and resets ward passwords. Ward users manage only events assigned to their ward. Everyone can view public events. All passwords require 16–128 characters. Password resets invalidate existing sessions; login attempts are rate-limited. Sessions expire after eight hours.

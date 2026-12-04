@@ -561,6 +561,7 @@ header { padding: 0 2px; }
 [hidden] { display: none !important; }
 .calendar-loading { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 240px; color: #858585; font-size: 14px; }
 #detailDescription { white-space: pre-wrap; overflow-wrap: anywhere; }
+.event-image { display: block; width: 100%; height: auto; margin-top: 20px; border-radius: 12px; }
 .loading-spinner { width: 18px; height: 18px; border: 2px solid #dedede; border-top-color: #343434; border-radius: 50%; animation: loading-spin .8s linear infinite; }
 @keyframes loading-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .loading-spinner { animation: none; } }
