@@ -547,14 +547,14 @@ body { background: #f8f8f8; }
   max-width: 740px;
   background: #fafafa;
   box-shadow: none;
-  padding: 4px 24px 40px;
+  padding: 0 24px 40px;
 }
-header { padding: 0 2px 2px; }
-.signin { color: #333; }
+header { padding: 0 2px; }
+.signin { color: #333; padding-top: 6px; padding-bottom: 6px; }
 .controls {
   position: relative;
   justify-content: center;
-  margin: 0 0 14px;
+  margin: 0 0 18px;
 }
 #monthCalendar { touch-action: pan-y; }
 #monthCalendar:focus-visible { outline: 2px solid #0491c4; outline-offset: 3px; }
@@ -564,7 +564,7 @@ header { padding: 0 2px 2px; }
 @keyframes loading-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .loading-spinner { animation: none; } }
 .controls h2 {
-  font-size: 25px;
+  font-size: 21px;
   font-weight: 700;
   letter-spacing: -.5px;
   text-transform: uppercase;
@@ -591,7 +591,7 @@ header { padding: 0 2px 2px; }
 .weekdays { margin-bottom: 12px; }
 .weekdays span {
   color: #666;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
 }
 .day {
