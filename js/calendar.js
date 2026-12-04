@@ -126,4 +126,8 @@ try {
   console.error(error); render(); $('count').textContent = '';
   $('events').textContent = 'The calendar could not load. Please refresh or try again later.';
   showError('The calendar could not load. Please refresh or try again later.');
+} finally {
+  $('calendarLoading').hidden = true;
+  for (const id of ['monthCalendar', 'filters', 'agenda']) $(id).hidden = false;
+  document.querySelector('.app').setAttribute('aria-busy', 'false');
 }

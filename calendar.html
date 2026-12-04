@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/calendar.css?v=9">
+  <link rel="stylesheet" href="css/calendar.css?v=10">
 </head>
 <body>
   <nav class="site-nav" aria-label="Primary navigation">
@@ -18,7 +18,7 @@
     <a href="https://myinstitute.churchofjesuschrist.org/institute/24997" target="_blank" rel="noopener">Institute</a>
   </nav>
 
-  <main class="app">
+  <main class="app" aria-busy="true">
     <header>
       <button
         class="signin"
@@ -28,7 +28,8 @@
       >Sign In</button>
     </header>
 
-    <section id="monthCalendar" aria-label="Calendar. Swipe left or right, or use the left and right arrow keys to change months." tabindex="0">
+    <div id="calendarLoading" class="calendar-loading" role="status"><span class="loading-spinner" aria-hidden="true"></span>Loading calendar…</div>
+    <section id="monthCalendar" aria-label="Calendar. Swipe left or right, or use the left and right arrow keys to change months." tabindex="0" hidden>
       <div class="controls">
         <h2 id="monthTitle" aria-live="polite"></h2>
       </div>
@@ -46,7 +47,7 @@
       </div>
     </section>
 
-    <div class="filters" id="filters">
+    <div class="filters" id="filters" hidden>
       <button class="filter active" data-filter="all">All calendars</button>
       <button class="filter" id="todayBtn" data-filter="today">Today</button>
       <button class="filter" data-filter="Stake">Stake</button>
@@ -58,7 +59,7 @@
       <button class="filter" data-filter="North Linder">North Linder</button>
     </div>
 
-    <section>
+    <section id="agenda" hidden>
       <div class="agenda-head">
         <h2 id="dateTitle">Saturday, November 14</h2>
         <span id="count">3 events</span>
@@ -106,6 +107,6 @@
   </div>
 
   <script type="module" src="js/session-nav.js"></script>
-  <script type="module" src="js/calendar.js?v=8"></script>
+  <script type="module" src="js/calendar.js?v=9"></script>
 </body>
 </html>
