@@ -6,6 +6,19 @@ const part = name => today.find(p => p.type === name).value;
 const todayKey = `${part('year')}-${part('month')}-${part('day')}`;
 let year = +part('year'), month = +part('month') - 1, selected = +part('day'), filter = 'all';
 let events = [], wards = [], lastFocus;
+const imageCache = new Map();
+const imageVersion = Date.now();
+function loadEventImage(id) {
+  if (!imageCache.has(id)) {
+    imageCache.set(id, new Promise(resolve => {
+      const image = new Image();
+      image.onload = () => resolve(image.src);
+      image.onerror = () => resolve(null);
+      image.src = `/api/events/${encodeURIComponent(id)}/image?t=${imageVersion}`;
+    }));
+  }
+  return imageCache.get(id);
+}
 const key = day => `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
 const dateLabel = date => new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'long', day: 'numeric' }).format(new Date(`${date}T12:00:00`));
 const timeLabel = time => { const [h, m] = time.split(':'); return `${+h % 12 || 12}:${m} ${+h < 12 ? 'AM' : 'PM'}`; };
@@ -31,6 +44,7 @@ function render() {
     grid.append(button);
   }
   const list = onDate(key(selected));
+  list.forEach(event => loadEventImage(event.id));
   $('count').textContent = `${list.length} ${list.length === 1 ? 'event' : 'events'}`;
   $('events').replaceChildren();
   if (!list.length) $('events').innerHTML = '<article class="event event-empty"><div class="event-main"><h3>Nothing scheduled yet</h3><div class="meta">Choose another day or calendar.</div></div></article>';
@@ -55,18 +69,12 @@ function openModal(event) {
   const request = ++imageRequest;
   image.hidden = true;
   $('eventDetails').hidden = true;
-  $('eventLoading').hidden = false;
   image.alt = `Image for ${event.title}`;
-  const preview = new Image();
-  const finish = hasImage => {
+  loadEventImage(event.id).then(imageUrl => {
     if (request !== imageRequest) return;
-    if (hasImage) { image.src = preview.src; image.hidden = false; }
+    if (imageUrl) { image.src = imageUrl; image.hidden = false; }
     $('eventDetails').hidden = false;
-    $('eventLoading').hidden = true;
-  };
-  preview.onload = () => finish(true);
-  preview.onerror = () => finish(false);
-  preview.src = `/api/events/${encodeURIComponent(event.id)}/image?t=${Date.now()}`;
+  });
   $('eventModal').querySelector('.modal').scrollTop = 0;
   $('eventModal').classList.add('open'); $('eventModal').setAttribute('aria-hidden','false');
   document.body.style.overflow = 'hidden'; $('closeModal').focus();
