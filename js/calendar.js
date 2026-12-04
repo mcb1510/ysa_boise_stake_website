@@ -47,7 +47,7 @@ function render() {
 function openModal(event) {
   lastFocus = document.activeElement;
   const ward = wardFor(event);
-  for (const [id, value] of Object.entries({modalTitle:event.title, detailEvent:event.title, detailDate:dateLabel(event.date), detailTime:`${timeLabel(event.startTime)} – ${timeLabel(event.endTime)}`, detailPlace:event.place, detailDescription:event.description})) $(id).textContent = value;
+  for (const [id, value] of Object.entries({modalTitle:event.title, detailEvent:event.title, detailDate:dateLabel(event.date), detailTime:`${timeLabel(event.startTime)} – ${timeLabel(event.endTime)}`, detailPlace:event.place, detailDescription:event.description.replace(/<br\s*\/?\s*>/gi, '\n')})) $(id).textContent = value;
   $('modalWard').style.setProperty('--event-color', ward.color);
   $('modalWard').querySelector('span').textContent = ward.name;
   $('eventModal').classList.add('open'); $('eventModal').setAttribute('aria-hidden','false');
